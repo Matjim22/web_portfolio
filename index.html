@@ -20,7 +20,6 @@
             padding: 16px;
         }
 
-        /* Starry Night Canvas */
         #starfield {
             position: fixed;
             top: 0; left: 0;
@@ -29,7 +28,6 @@
             pointer-events: none;
         }
 
-        /* Fireworks Canvas */
         #fireworks {
             position: fixed;
             top: 0; left: 0;
@@ -48,7 +46,7 @@
 
         /* STAGE 1: CLASSIFIED MILITARY LOCK */
         #stage-lock {
-            background: rgba(13, 19, 33, 0.9);
+            background: rgba(13, 19, 33, 0.92);
             border: 2px solid #e63946;
             border-radius: 20px;
             padding: 35px 25px;
@@ -109,17 +107,17 @@
             font-weight: 600;
             border-radius: 50px;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 12px;
             box-shadow: 0 6px 20px rgba(230, 57, 70, 0.5);
             transition: transform 0.2s;
         }
 
         .btn-glow:hover { transform: scale(1.05); }
 
-        /* STAGE 2: FLIGHT ANIMATION (MANILA TO RIYADH) */
+        /* STAGE 2: FLIGHT ANIMATION */
         #stage-flight {
             display: none;
-            background: rgba(27, 38, 59, 0.92);
+            background: rgba(27, 38, 59, 0.95);
             border-radius: 22px;
             padding: 35px 25px;
             text-align: center;
@@ -190,7 +188,7 @@
 
         .script-name {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.8rem;
+            font-size: 2.7rem;
             color: #e63946;
             line-height: 1.1;
         }
@@ -205,7 +203,6 @@
             margin-bottom: 8px;
         }
 
-        /* Dual Clock Bar */
         .time-bar {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -221,7 +218,6 @@
         .time-bar small { color: #ffb3c1; font-size: 0.72rem; display: block; }
         .time-bar strong { font-size: 1.05rem; font-family: 'Share Tech Mono', monospace; }
 
-        /* Typewriter Letter */
         .letter-container {
             background: #fff0f3;
             border-left: 5px solid #e63946;
@@ -232,7 +228,6 @@
             color: #333;
             min-height: 220px;
             margin-bottom: 20px;
-            position: relative;
         }
 
         .cursor {
@@ -246,7 +241,6 @@
 
         @keyframes blink { 50% { opacity: 0; } }
 
-        /* Interactive Hug & Fireworks Box */
         .finale-box {
             background: linear-gradient(135deg, #1b263b, #415a77);
             color: #fff;
@@ -292,7 +286,7 @@
     <canvas id="fireworks"></canvas>
 
     <div class="container">
-        <!-- STAGE 1: CLASSIFIED MILITARY DISPATCH -->
+        <!-- STAGE 1: CLASSIFIED MILITARY LOCK -->
         <div id="stage-lock">
             <div class="classified-stamp">TOP SECRET // PMC DISPATCH</div>
             <div class="radar-icon">🛰️</div>
@@ -306,7 +300,7 @@
             <button class="btn-glow" onclick="startTransmission()">UNLOCK SURPRISE 🔓❤️</button>
         </div>
 
-        <!-- STAGE 2: SATELLITE / FLIGHT TRANSMISSION -->
+        <!-- STAGE 2: FLIGHT TRANSMISSION -->
         <div id="stage-flight">
             <h3 style="color: #ffb3c1; font-size: 1.1rem;">Sending Love Across 7,415 km...</h3>
             <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 5px;">Connecting Manila to Riyadh</p>
@@ -317,3 +311,12 @@
                 <div class="plane" id="plane">✈️</div>
                 <div class="city-pin">🇸🇦 RUH</div>
             </div>
+
+            <p id="status-text" style="font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; color: #4cc9f0;">
+                Establishing secure heart connection...
+            </p>
+        </div>
+
+        <!-- STAGE 3: MAIN SURPRISE PAGE -->
+        <div id="stage-main">
+            <div class="header-top">
