@@ -7,7 +7,6 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         body {
             font-family: 'Poppins', sans-serif;
             background: radial-gradient(circle at top, #1b263b 0%, #0d1321 100%);
@@ -19,47 +18,18 @@
             overflow-x: hidden;
             padding: 16px;
         }
+        #starfield { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        #fireworks { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99; pointer-events: none; display: none; }
+        .container { position: relative; z-index: 10; max-width: 550px; width: 100%; }
 
-        #starfield {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        #fireworks {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 99;
-            pointer-events: none;
-            display: none;
-        }
-
-        .container {
-            position: relative;
-            z-index: 5;
-            max-width: 550px;
-            width: 100%;
-        }
-
-        /* STAGE 1: CLASSIFIED MILITARY LOCK */
         #stage-lock {
-            background: rgba(13, 19, 33, 0.94);
+            background: rgba(13, 19, 33, 0.95);
             border: 2px solid #e63946;
             border-radius: 20px;
             padding: 35px 25px;
             text-align: center;
-            box-shadow: 0 0 35px rgba(230, 57, 70, 0.35);
-            animation: pulseBorder 2s infinite;
+            box-shadow: 0 0 35px rgba(230, 57, 70, 0.4);
         }
-
-        @keyframes pulseBorder {
-            0%, 100% { box-shadow: 0 0 20px rgba(230, 57, 70, 0.3); }
-            50% { box-shadow: 0 0 40px rgba(230, 57, 70, 0.7); }
-        }
-
         .classified-stamp {
             font-family: 'Share Tech Mono', monospace;
             color: #ff4d6d;
@@ -71,16 +41,8 @@
             margin-bottom: 15px;
             transform: rotate(-3deg);
         }
-
-        .radar-icon {
-            font-size: 65px;
-            margin: 10px 0;
-            display: inline-block;
-            animation: spinSlow 8s linear infinite;
-        }
-
+        .radar-icon { font-size: 65px; margin: 10px 0; display: inline-block; animation: spinSlow 8s linear infinite; }
         @keyframes spinSlow { 100% { transform: rotate(360deg); } }
-
         .pass-input {
             width: 85%;
             padding: 12px;
@@ -96,7 +58,6 @@
             text-transform: uppercase;
             outline: none;
         }
-
         .btn-glow {
             background: linear-gradient(45deg, #e63946, #ff4d6d);
             color: white;
@@ -108,14 +69,9 @@
             cursor: pointer;
             margin-top: 14px;
             box-shadow: 0 6px 20px rgba(230, 57, 70, 0.5);
-            transition: transform 0.2s;
-            position: relative;
-            z-index: 10;
         }
+        .btn-glow:active { transform: scale(0.96); }
 
-        .btn-glow:hover { transform: scale(1.05); }
-
-        /* STAGE 2: FLIGHT ANIMATION */
         #stage-flight {
             display: none;
             background: rgba(27, 38, 59, 0.95);
@@ -124,47 +80,11 @@
             text-align: center;
             border: 1px solid rgba(255,255,255,0.15);
         }
+        .flight-track { position: relative; height: 60px; margin: 30px 10px; display: flex; align-items: center; justify-content: space-between; }
+        .flight-line { position: absolute; top: 50%; left: 12%; right: 12%; height: 2px; border-top: 2px dashed #ffb3c1; z-index: 1; }
+        .plane { position: absolute; top: 50%; left: 12%; transform: translateY(-50%); font-size: 28px; z-index: 2; transition: left 3s ease-in-out; }
+        .city-pin { z-index: 3; background: #0d1321; padding: 6px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; border: 1px solid #ff4d6d; }
 
-        .flight-track {
-            position: relative;
-            height: 60px;
-            margin: 30px 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .flight-line {
-            position: absolute;
-            top: 50%;
-            left: 12%;
-            right: 12%;
-            height: 2px;
-            border-top: 2px dashed #ffb3c1;
-            z-index: 1;
-        }
-
-        .plane {
-            position: absolute;
-            top: 50%;
-            left: 12%;
-            transform: translateY(-50%);
-            font-size: 28px;
-            z-index: 2;
-            transition: left 3.2s ease-in-out;
-        }
-
-        .city-pin {
-            z-index: 3;
-            background: #0d1321;
-            padding: 6px 12px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            border: 1px solid #ff4d6d;
-        }
-
-        /* STAGE 3: MAIN SURPRISE PAGE */
         #stage-main {
             display: none;
             background: rgba(255, 255, 255, 0.98);
@@ -172,122 +92,27 @@
             border-radius: 25px;
             padding: 28px 22px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            animation: revealUp 0.9s ease forwards;
         }
-
-        @keyframes revealUp {
-            from { opacity: 0; transform: translateY(30px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .header-top {
-            text-align: center;
-            border-bottom: 2px dashed #ffb3c1;
-            padding-bottom: 18px;
-            margin-bottom: 18px;
-        }
-
-        .script-name {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2.7rem;
-            color: #e63946;
-            line-height: 1.1;
-        }
-
-        .subtitle-badge {
-            background: #1b263b;
-            color: #fff;
-            font-size: 0.78rem;
-            padding: 5px 14px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-bottom: 8px;
-        }
-
-        .time-bar {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            background: #1b263b;
-            color: #fff;
-            padding: 12px;
-            border-radius: 15px;
-            text-align: center;
-            margin-bottom: 18px;
-        }
-
+        .header-top { text-align: center; border-bottom: 2px dashed #ffb3c1; padding-bottom: 18px; margin-bottom: 18px; }
+        .script-name { font-family: 'Dancing Script', cursive; font-size: 2.7rem; color: #e63946; line-height: 1.1; }
+        .subtitle-badge { background: #1b263b; color: #fff; font-size: 0.78rem; padding: 5px 14px; border-radius: 20px; display: inline-block; margin-bottom: 8px; }
+        .time-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #1b263b; color: #fff; padding: 12px; border-radius: 15px; text-align: center; margin-bottom: 18px; }
         .time-bar small { color: #ffb3c1; font-size: 0.72rem; display: block; }
         .time-bar strong { font-size: 1.05rem; font-family: 'Share Tech Mono', monospace; }
-
-        .letter-container {
-            background: #fff0f3;
-            border-left: 5px solid #e63946;
-            border-radius: 15px;
-            padding: 20px;
-            font-size: 0.94rem;
-            line-height: 1.75;
-            color: #333;
-            min-height: 220px;
-            margin-bottom: 20px;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 2px;
-            height: 16px;
-            background: #e63946;
-            animation: blink 0.8s infinite;
-            vertical-align: middle;
-        }
-
+        .letter-container { background: #fff0f3; border-left: 5px solid #e63946; border-radius: 15px; padding: 20px; font-size: 0.94rem; line-height: 1.75; color: #333; min-height: 220px; margin-bottom: 20px; }
+        .cursor { display: inline-block; width: 2px; height: 16px; background: #e63946; animation: blink 0.8s infinite; vertical-align: middle; }
         @keyframes blink { 50% { opacity: 0; } }
-
-        .finale-box {
-            background: linear-gradient(135deg, #1b263b, #415a77);
-            color: #fff;
-            padding: 20px;
-            border-radius: 18px;
-            text-align: center;
-        }
-
-        .hug-meter {
-            width: 100%;
-            height: 12px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 10px;
-            overflow: hidden;
-            margin: 12px 0;
-        }
-
-        .hug-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #ff4d6d, #ffb703);
-            transition: width 0.3s ease;
-        }
-
-        #final-banner {
-            display: none;
-            margin-top: 15px;
-            padding: 15px;
-            background: rgba(230, 57, 70, 0.95);
-            border-radius: 12px;
-            animation: pop 0.5s ease;
-        }
-
-        @keyframes pop {
-            0% { transform: scale(0.7); }
-            100% { transform: scale(1); }
-        }
+        .finale-box { background: linear-gradient(135deg, #1b263b, #415a77); color: #fff; padding: 20px; border-radius: 18px; text-align: center; }
+        .hug-meter { width: 100%; height: 12px; background: rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+        .hug-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff4d6d, #ffb703); transition: width 0.3s ease; }
+        #final-banner { display: none; margin-top: 15px; padding: 15px; background: rgba(230, 57, 70, 0.95); border-radius: 12px; }
     </style>
 </head>
 <body>
-
     <canvas id="starfield"></canvas>
     <canvas id="fireworks"></canvas>
 
     <div class="container">
-        <!-- STAGE 1: CLASSIFIED MILITARY LOCK -->
         <div id="stage-lock">
             <div class="classified-stamp">TOP SECRET // PMC DISPATCH</div>
             <div class="radar-icon">🛰️</div>
@@ -298,26 +123,227 @@
             </p>
             <input type="text" id="passcode" class="pass-input" placeholder="ENTER SURNAME" value="ANTONIO">
             <p style="font-size: 0.72rem; color: #ffb3c1;">Hint: Apelyido ng sundalong nagmamahal sa'yo 😉</p>
-            <button type="button" class="btn-glow" onclick="startTransmission()">UNLOCK SURPRISE 🔓❤️</button>
+            <button type="button" class="btn-glow" onclick="unlockNow()">UNLOCK SURPRISE 🔓❤️</button>
         </div>
 
-        <!-- STAGE 2: FLIGHT TRANSMISSION -->
         <div id="stage-flight">
             <h3 style="color: #ffb3c1; font-size: 1.1rem;">Sending Love Across 7,415 km...</h3>
             <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 5px;">Connecting Manila to Riyadh</p>
-            
             <div class="flight-track">
                 <div class="city-pin">🇵🇭 MNL</div>
                 <div class="flight-line"></div>
                 <div class="plane" id="plane">✈️</div>
                 <div class="city-pin">🇸🇦 RUH</div>
             </div>
-
             <p id="status-text" style="font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; color: #4cc9f0;">
                 Establishing secure heart connection...
             </p>
         </div>
 
-        <!-- STAGE 3: MAIN SURPRISE PAGE -->
         <div id="stage-main">
             <div class="header-top">
+                <span class="subtitle-badge">🎖️ Philippine Marine & Nurse in Riyadh 🩺</span>
+                <h1 class="script-name">Happy Monthsary, Karla!</h1>
+                <p style="font-size: 0.82rem; color: #666;">Karla T. Calanno • My Strength & My Home</p>
+            </div>
+
+            <div class="time-bar">
+                <div>
+                    <small>🇵🇭 MANILA (MARK)</small>
+                    <strong id="ph-clock">--:--:--</strong>
+                </div>
+                <div>
+                    <small>🇸🇦 RIYADH (KARLA)</small>
+                    <strong id="sa-clock">--:--:--</strong>
+                </div>
+            </div>
+
+            <div class="letter-container">
+                <span id="typed-letter"></span><span class="cursor"></span>
+            </div>
+
+            <div class="finale-box">
+                <h4 style="font-size: 1rem;">💖 Long-Distance Hug Meter</h4>
+                <p style="font-size: 0.8rem; color: #cbd5e1; margin-top: 4px;">
+                    I-tap nang 5 beses para ipadala ang yakap ko hanggang Riyadh!
+                </p>
+                <div class="hug-meter">
+                    <div class="hug-fill" id="hug-fill"></div>
+                </div>
+                <button type="button" class="btn-glow" id="hug-btn" onclick="sendHug()" style="margin-top: 5px; padding: 10px 24px;">
+                    Tap to Receive Hug 🤗 (<span id="hug-count">0</span>/5)
+                </button>
+
+                <div id="final-banner">
+                    <h3 style="font-size: 1.15rem;">🎆 HAPPY MONTHSARY, MAHAL KO! 🎆</h3>
+                    <p style="font-size: 0.88rem; margin-top: 6px; line-height: 1.5;">
+                        Saludo ako sa'yo, Nurse Karla! Pag-uwi mo, babawi ako sa lahat ng monthsaries natin. Mahal na mahal kita!<br>
+                        <strong>— Mark Jim C. Antonio, PMC 🇵🇭❤️</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var starCanvas = document.getElementById('starfield');
+        var sCtx = starCanvas.getContext('2d');
+        starCanvas.width = window.innerWidth;
+        starCanvas.height = window.innerHeight;
+
+        var stars = new Array();
+        for (var i = 0; i < 70; i++) {
+            stars.push({
+                x: Math.random() * starCanvas.width,
+                y: Math.random() * starCanvas.height,
+                r: Math.random() * 1.8 + 0.5,
+                alpha: Math.random()
+            });
+        }
+
+        function drawStars() {
+            sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+            stars.forEach(function(s) {
+                s.alpha += (Math.random() - 0.5) * 0.05;
+                if (s.alpha < 0.2) s.alpha = 0.2;
+                if (s.alpha > 1) s.alpha = 1;
+                sCtx.fillStyle = 'rgba(255, 255, 255, ' + s.alpha + ')';
+                sCtx.beginPath();
+                sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                sCtx.fill();
+            });
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        function playMusic() {
+            try {
+                var AudioCtx = window.AudioContext || window.webkitAudioContext;
+                var ctx = new AudioCtx();
+                var notes = new Array(261.63, 329.63, 392.00, 493.88, 523.25);
+                var now = ctx.currentTime;
+                notes.forEach(function(freq, idx) {
+                    var osc = ctx.createOscillator();
+                    var gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.55);
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.55);
+                    gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.55 + 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.55 + 1.1);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.55);
+                    osc.stop(now + idx * 0.55 + 1.2);
+                });
+            } catch (err) {}
+        }
+
+        function unlockNow() {
+            var val = document.getElementById('passcode').value.trim().toUpperCase();
+            if (val !== '' && val !== 'ANTONIO' && val !== 'MARK' && val !== 'KARLA') {
+                alert('Hint: I-type ang ANTONIO para mabuksan!');
+                return;
+            }
+            playMusic();
+            document.getElementById('stage-lock').style.display = 'none';
+            document.getElementById('stage-flight').style.display = 'block';
+
+            setTimeout(function() {
+                document.getElementById('plane').style.left = '75%';
+                document.getElementById('status-text').innerText = 'Flying over the ocean... Delivering love to Riyadh...';
+            }, 300);
+
+            setTimeout(function() {
+                document.getElementById('status-text').innerText = 'Touchdown in Riyadh, Saudi Arabia! ❤️';
+            }, 2400);
+
+            setTimeout(function() {
+                document.getElementById('stage-flight').style.display = 'none';
+                document.getElementById('stage-main').style.display = 'block';
+                startClocks();
+                typeWriter();
+            }, 3600);
+        }
+
+        function startClocks() {
+            function update() {
+                var d = new Date();
+                document.getElementById('ph-clock').innerText = d.toLocaleTimeString('en-US', { timeZone: 'Asia/Manila', hour12: true });
+                document.getElementById('sa-clock').innerText = d.toLocaleTimeString('en-US', { timeZone: 'Asia/Riyadh', hour12: true });
+            }
+            update();
+            setInterval(update, 1000);
+        }
+
+        var msg = "Dear Karla T. Calanno,\n\nHappy Monthsary, mahal ko! Gusto ko lang mag-effort nang ganito para magulat at mapangiti kita kahit magkalayo tayo.\n\nAlam ko kung gaano kahirap ang duty mo bilang Nurse diyan sa Riyadh—ang pagod, puyat, at pangungulila. Bilang isang sundalo sa Philippine Marine Corps, saludo ako sa tapang at dedikasyon mo. Pareho man tayong lumalaban sa magkaibang dulo ng mundo, ikaw pa rin ang nag-iisang pahinga at inspirasyon ko.\n\nKahit 7,415 km ang pagitan ng Pilipinas at Saudi Arabia, hinding-hindi mababawasan ang pagmamahal ko sa'yo. Mag-iingat ka palagi diyan, Mahal. Mahal na mahal kita!\n\nForever yours,\nMark Jim C. Antonio ❤️";
+        var idx = 0;
+        function typeWriter() {
+            var el = document.getElementById('typed-letter');
+            if (idx < msg.length) {
+                var c = msg.charAt(idx);
+                el.innerHTML += (c === '\n') ? '<br>' : c;
+                idx++;
+                setTimeout(typeWriter, 25);
+            }
+        }
+
+        var hugs = 0;
+        function sendHug() {
+            if (hugs >= 5) return;
+            hugs++;
+            document.getElementById('hug-count').innerText = hugs;
+            document.getElementById('hug-fill').style.width = (hugs * 20) + '%';
+            if (hugs === 5) {
+                document.getElementById('hug-btn').style.display = 'none';
+                document.getElementById('final-banner').style.display = 'block';
+                playMusic();
+                launchFireworks();
+            }
+        }
+
+        function launchFireworks() {
+            var fw = document.getElementById('fireworks');
+            fw.style.display = 'block';
+            var ctx = fw.getContext('2d');
+            fw.width = window.innerWidth;
+            fw.height = window.innerHeight;
+            var particles = new Array();
+            var colors = new Array('#ff4d6d', '#ffb703', '#4cc9f0', '#ffbe0b', '#fb5607', '#ffffff');
+
+            function burst(x, y) {
+                for (var i = 0; i < 40; i++) {
+                    var angle = (Math.PI * 2 * i) / 40;
+                    var speed = Math.random() * 5 + 2;
+                    var col = colors.slice(Math.floor(Math.random() * colors.length)).shift();
+                    particles.push({ x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color: col });
+                }
+            }
+
+            var timer = setInterval(function() {
+                burst(Math.random() * fw.width, Math.random() * (fw.height * 0.6));
+            }, 600);
+            setTimeout(function() { clearInterval(timer); }, 6500);
+
+            function loop() {
+                ctx.clearRect(0, 0, fw.width, fw.height);
+                for (var i = particles.length - 1; i >= 0; i--) {
+                    var p = particles.slice(i, i + 1).pop();
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.05;
+                    p.alpha -= 0.015;
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (p.alpha <= 0) particles.splice(i, 1);
+                }
+                if (particles.length > 0) requestAnimationFrame(loop);
+                else fw.style.display = 'none';
+            }
+            burst(fw.width / 2, fw.height / 3);
+            loop();
+        }
+    </script>
+</body>
+</html>
