@@ -39,20 +39,19 @@
 
         .container {
             position: relative;
-            z-index: 2;
+            z-index: 5;
             max-width: 550px;
             width: 100%;
         }
 
         /* STAGE 1: CLASSIFIED MILITARY LOCK */
         #stage-lock {
-            background: rgba(13, 19, 33, 0.92);
+            background: rgba(13, 19, 33, 0.94);
             border: 2px solid #e63946;
             border-radius: 20px;
             padding: 35px 25px;
             text-align: center;
             box-shadow: 0 0 35px rgba(230, 57, 70, 0.35);
-            backdrop-filter: blur(10px);
             animation: pulseBorder 2s infinite;
         }
 
@@ -88,7 +87,7 @@
             margin: 15px 0 10px;
             border-radius: 10px;
             border: 1px solid #415a77;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.12);
             color: #fff;
             text-align: center;
             font-family: 'Share Tech Mono', monospace;
@@ -102,14 +101,16 @@
             background: linear-gradient(45deg, #e63946, #ff4d6d);
             color: white;
             border: none;
-            padding: 14px 28px;
-            font-size: 0.95rem;
+            padding: 15px 30px;
+            font-size: 1rem;
             font-weight: 600;
             border-radius: 50px;
             cursor: pointer;
-            margin-top: 12px;
+            margin-top: 14px;
             box-shadow: 0 6px 20px rgba(230, 57, 70, 0.5);
             transition: transform 0.2s;
+            position: relative;
+            z-index: 10;
         }
 
         .btn-glow:hover { transform: scale(1.05); }
@@ -150,7 +151,7 @@
             transform: translateY(-50%);
             font-size: 28px;
             z-index: 2;
-            transition: left 3.5s ease-in-out;
+            transition: left 3.2s ease-in-out;
         }
 
         .city-pin {
@@ -166,16 +167,16 @@
         /* STAGE 3: MAIN SURPRISE PAGE */
         #stage-main {
             display: none;
-            background: rgba(255, 255, 255, 0.97);
+            background: rgba(255, 255, 255, 0.98);
             color: #222;
             border-radius: 25px;
             padding: 28px 22px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            animation: revealUp 1s ease forwards;
+            animation: revealUp 0.9s ease forwards;
         }
 
         @keyframes revealUp {
-            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            from { opacity: 0; transform: translateY(30px) scale(0.96); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
